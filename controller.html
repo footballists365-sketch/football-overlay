@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Scoreboard Controller</title>
+<style>
+body, html {margin:0; padding:0; font-family: Arial, sans-serif; background:#222; color:white;}
+#controller {padding:20px; display:flex; flex-direction: column; gap: 15px; max-width:300px; margin:auto;}
+#controller label {display:flex; flex-direction: column; font-size:16px;}
+#controller input {padding:5px; font-size:16px;}
+#controller button {padding:10px; font-size:16px; background:#4CAF50; color:white; border:none; cursor:pointer;}
+#controller button:hover {background:#45a049;}
+</style>
+</head>
+<body>
+<div id="controller">
+  <h2>Football Overlay Controller</h2>
+  <label>Team 1 Score: <input type="number" id="team1-score" value="0"></label>
+  <label>Team 2 Score: <input type="number" id="team2-score" value="0"></label>
+  <button onclick="updateScore()">Update Score</button>
+
+  <label>Minutes: <input type="number" id="minutes" value="0" min="0" max="90"></label>
+  <button onclick="updateTimer()">Update Timer</button>
+
+  <label>Team 1 Logo URL: <input type="text" id="team1-logo-url" value="https://via.placeholder.com/60"></label>
+  <label>Team 2 Logo URL: <input type="text" id="team2-logo-url" value="https://via.placeholder.com/60"></label>
+  <button onclick="updateTeamLogos()">Update Logos</button>
+
+  <label>League Logo URL: <input type="text" id="league-logo-url" value="https://via.placeholder.com/80x60"></label>
+  <button onclick="updateLeagueLogo()">Update League Logo</button>
+
+  <label>Sponsor Logos (comma-separated URLs):</label>
+  <input type="text" id="sponsor-urls" value="https://via.placeholder.com/100x50,https://via.placeholder.com/100x50,https://via.placeholder.com/100x50">
+  <button onclick="updateSponsors()">Update Sponsors</button>
+</div>
+<script>
+function updateScore(){ window.parent.postMessage({type:'score', team1: document.getElementById('team1-score').value, team2: document.getElementById('team2-score').value}, '*'); }
+function updateTimer(){ window.parent.postMessage({type:'timer', minutes: document.getElementById('minutes').value}, '*'); }
+function updateTeamLogos(){ window.parent.postMessage({type:'team-logos', team1: document.getElementById('team1-logo-url').value, team2: document.getElementById('team2-logo-url').value}, '*'); }
+function updateLeagueLogo(){ window.parent.postMessage({type:'league-logo', url: document.getElementById('league-logo-url').value}, '*'); }
+function updateSponsors(){ const urls=document.getElementById('sponsor-urls').value.split(',').map(u=>u.trim()); window.parent.postMessage({type:'sponsors', urls:urls}, '*'); }
+</script>
+</body>
+</html>
